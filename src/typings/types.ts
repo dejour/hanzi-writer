@@ -86,9 +86,12 @@ export type LoadingManagerOptions = {
   onLoadCharDataError?: null | ((error?: Error | string) => void);
 };
 
+export type OutlineRenderStyle = 'solid' | 'skeleton';
+
 type BaseHanziWriterOptions = {
   showOutline: boolean;
   showCharacter: boolean;
+  outlineRenderStyle: OutlineRenderStyle;
   /** Default: svg */
   renderer: 'svg' | 'canvas';
 

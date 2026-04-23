@@ -45,6 +45,7 @@ describe('HanziWriterRenderer', () => {
         radicalColor: { r: 255, g: 255, b: 255, a: 1 },
         outlineColor: { r: 255, g: 255, b: 255, a: 1 },
         drawingFadeDuration: 400,
+        outlineRenderStyle: 'solid',
       },
       character: {
         outline: charProps,

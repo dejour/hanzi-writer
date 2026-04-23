@@ -51,12 +51,14 @@ export default class HanziWriterRenderer
       strokeColor,
       drawingWidth,
       drawingColor,
+      outlineRenderStyle,
     } = props.options;
 
     this._outlineCharRenderer.render({
       opacity: outline.opacity,
       strokes: outline.strokes,
       strokeColor: outlineColor,
+      renderStyle: outlineRenderStyle,
     });
 
     this._mainCharRenderer.render({

@@ -1,6 +1,7 @@
 var writer;
 var isCharVisible;
 var isOutlineVisible;
+var isSkeletonMode = false;
 
 function printStrokePoints(data) {
   var pointStrs = data.drawnPath.points.map((point) => `{x: ${point.x}, y: ${point.y}}`);
@@ -20,6 +21,7 @@ function updateCharacter() {
     onCorrectStroke: printStrokePoints,
     onMistake: printStrokePoints,
     showCharacter: false,
+    outlineRenderStyle: isSkeletonMode ? 'skeleton' : 'solid',
   });
   isCharVisible = true;
   isOutlineVisible = true;
@@ -46,6 +48,10 @@ window.onload = function () {
   document.querySelector('.js-toggle-hint').addEventListener('click', function () {
     isOutlineVisible ? writer.hideOutline() : writer.showOutline();
     isOutlineVisible = !isOutlineVisible;
+  });
+  document.querySelector('.js-toggle-skeleton').addEventListener('click', function () {
+    isSkeletonMode = !isSkeletonMode;
+    writer.updateOutlineRenderStyle(isSkeletonMode ? 'skeleton' : 'solid');
   });
   document.querySelector('.js-animate').addEventListener('click', function () {
     writer.animateCharacter();

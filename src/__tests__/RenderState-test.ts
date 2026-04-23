@@ -15,6 +15,7 @@ const opts = {
   outlineWidth: 2,
   showCharacter: true,
   showOutline: false,
+  outlineRenderStyle: 'solid' as const,
 };
 
 describe('RenderState', () => {
@@ -30,6 +31,7 @@ describe('RenderState', () => {
         radicalColor: { r: 17, g: 34, b: 51, a: 1 },
         highlightColor: { r: 170, g: 170, b: 255, a: 1 },
         outlineColor: { r: 221, g: 221, b: 221, a: 1 },
+        outlineRenderStyle: 'solid',
       },
       character: {
         main: {

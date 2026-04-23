@@ -56,6 +56,7 @@ export default class HanziWriterRenderer
       highlightColor,
       drawingColor,
       drawingWidth,
+      outlineRenderStyle,
     } = props.options;
 
     this._animationFrame((ctx) => {
@@ -63,6 +64,7 @@ export default class HanziWriterRenderer
         opacity: outline.opacity,
         strokes: outline.strokes,
         strokeColor: outlineColor,
+        renderStyle: outlineRenderStyle,
       });
       this._mainCharRenderer.render(ctx, {
         opacity: main.opacity,
