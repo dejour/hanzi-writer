@@ -39,12 +39,13 @@ describe('CharacterRenderer', () => {
     const subCanvas = target.svg.childNodes[1];
     expect(subCanvas.nodeName).toBe('g');
     expect(subCanvas.style.opacity).toBe('0.7');
-    // 2 strokes of 人
-    expect(subCanvas.childNodes.length).toBe(2);
-    subCanvas.childNodes.forEach((node) => {
-      expect(node.nodeName).toBe('path');
-      expect(node.getAttribute('stroke')).toBe('rgba(120,17,101,0.3)');
-    });
+    // 2 strokes of 人, 2 path elements per stroke (_animationPath and _skeletonPath)
+    expect(subCanvas.childNodes.length).toBe(4);
+    // Check only _animationPath (indices 0 and 2) - _skeletonPath has different stroke color
+    expect(subCanvas.childNodes[0].nodeName).toBe('path');
+    expect(subCanvas.childNodes[0].getAttribute('stroke')).toBe('rgba(120,17,101,0.3)');
+    expect(subCanvas.childNodes[2].nodeName).toBe('path');
+    expect(subCanvas.childNodes[2].getAttribute('stroke')).toBe('rgba(120,17,101,0.3)');
   });
 
   it('updates opacity and updates passed-through props', () => {
@@ -78,12 +79,13 @@ describe('CharacterRenderer', () => {
     const subCanvas = target.svg.childNodes[1];
     expect(subCanvas.nodeName).toBe('g');
     expect(subCanvas.style.opacity).toBe('0.9');
-    // 2 strokes of 人
-    expect(subCanvas.childNodes.length).toBe(2);
-    subCanvas.childNodes.forEach((node) => {
-      expect(node.nodeName).toBe('path');
-      expect(node.getAttribute('stroke')).toBe('rgba(255,255,0,0.1)');
-    });
+    // 2 strokes of 人, 2 path elements per stroke (_animationPath and _skeletonPath)
+    expect(subCanvas.childNodes.length).toBe(4);
+    // Check only _animationPath (indices 0 and 2) - _skeletonPath has different stroke color
+    expect(subCanvas.childNodes[0].nodeName).toBe('path');
+    expect(subCanvas.childNodes[0].getAttribute('stroke')).toBe('rgba(255,255,0,0.1)');
+    expect(subCanvas.childNodes[2].nodeName).toBe('path');
+    expect(subCanvas.childNodes[2].getAttribute('stroke')).toBe('rgba(255,255,0,0.1)');
   });
 
   it('sets display: none if opacity is 0', () => {

@@ -44,6 +44,7 @@ describe('HanziWriterRenderer', () => {
         radicalColor: { r: 0, g: 100, b: 10, a: 1 },
         outlineColor: { r: 255, g: 150, b: 100, a: 0.7 },
         highlightColor: { r: 0, g: 0, b: 255, a: 1 },
+        outlineRenderStyle: 'solid',
       },
       character: {
         outline: charProps,
@@ -92,6 +93,7 @@ describe('HanziWriterRenderer', () => {
         radicalColor: { r: 0, g: 100, b: 10, a: 1 },
         outlineColor: { r: 255, g: 150, b: 100, a: 0.7 },
         highlightColor: { r: 0, g: 0, b: 255, a: 1 },
+        outlineRenderStyle: 'solid',
       },
       character: {
         outline: charProps,

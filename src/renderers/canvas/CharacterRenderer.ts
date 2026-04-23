@@ -1,6 +1,6 @@
 import Character from '../../models/Character';
 import { StrokeRenderState } from '../../RenderState';
-import { ColorObject } from '../../typings/types';
+import { ColorObject, OutlineRenderStyle } from '../../typings/types';
 import StrokeRenderer from './StrokeRenderer';
 
 export default class CharacterRenderer {
@@ -17,11 +17,12 @@ export default class CharacterRenderer {
       strokes: Record<number, StrokeRenderState>;
       strokeColor: ColorObject;
       radicalColor?: ColorObject | null;
+      renderStyle?: OutlineRenderStyle;
     },
   ) {
     if (props.opacity < 0.05) return;
 
-    const { opacity, strokeColor, radicalColor, strokes } = props;
+    const { opacity, strokeColor, radicalColor, strokes, renderStyle = 'solid' } = props;
 
     for (let i = 0; i < this._strokeRenderers.length; i++) {
       this._strokeRenderers[i].render(ctx, {
@@ -29,6 +30,7 @@ export default class CharacterRenderer {
         radicalColor,
         opacity: strokes[i].opacity * opacity,
         displayPortion: strokes[i].displayPortion || 0,
+        renderStyle,
       });
     }
   }

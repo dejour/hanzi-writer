@@ -22,6 +22,7 @@ import {
   HanziWriterOptions,
   LoadingManagerOptions,
   OnCompleteFunction,
+  OutlineRenderStyle,
   ParsedHanziWriterOptions,
   QuizOptions,
   RenderTargetInitFunction,
@@ -389,6 +390,24 @@ export default class HanziWriter {
         return res;
       }),
     );
+  }
+
+  updateOutlineRenderStyle(
+    style: OutlineRenderStyle,
+    options: {
+      onComplete?: OnCompleteFunction;
+    } = {},
+  ) {
+    this._options.outlineRenderStyle = style;
+
+    return this._withData(() => {
+      if (this._renderState) {
+        this._renderState.updateState({
+          options: { outlineRenderStyle: style },
+        });
+      }
+      options.onComplete?.({ canceled: false });
+    });
   }
 
   quiz(quizOptions: Partial<QuizOptions> = {}) {

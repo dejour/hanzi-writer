@@ -34,8 +34,8 @@ describe('HanziWriter', () => {
       expect(svg.childNodes[1].childNodes.length).toBe(3);
       svg!.childNodes[1].childNodes.forEach((charNode) => {
         expect(charNode.nodeName).toBe('g');
-        // 2 strokes per character
-        expect(charNode.childNodes.length).toBe(2);
+        // 2 strokes per character, 2 path elements per stroke (_animationPath and _skeletonPath)
+        expect(charNode.childNodes.length).toBe(4);
       });
     });
 
@@ -55,8 +55,8 @@ describe('HanziWriter', () => {
       expect(svg.childNodes[1].childNodes.length).toBe(3);
       svg!.childNodes[1].childNodes.forEach((charNode) => {
         expect(charNode.nodeName).toBe('g');
-        // 2 strokes per character
-        expect(charNode.childNodes.length).toBe(2);
+        // 2 strokes per character, 2 path elements per stroke (_animationPath and _skeletonPath)
+        expect(charNode.childNodes.length).toBe(4);
       });
     });
   });
@@ -78,8 +78,8 @@ describe('HanziWriter', () => {
       expect(svg.childNodes[1].childNodes.length).toBe(3);
       svg!.childNodes[1].childNodes.forEach((charNode) => {
         expect(charNode.nodeName).toBe('g');
-        // 2 strokes per character
-        expect(charNode.childNodes.length).toBe(2);
+        // 2 strokes per character, 2 path elements per stroke (_animationPath and _skeletonPath)
+        expect(charNode.childNodes.length).toBe(4);
       });
     });
 

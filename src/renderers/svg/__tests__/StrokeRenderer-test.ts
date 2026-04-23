@@ -31,7 +31,7 @@ describe('StrokeRenderer', () => {
     const maskPath = target.defs.childNodes[0].childNodes[0];
     expect(maskPath.nodeName).toBe('path');
     const maskId = (target.defs.childNodes[0] as Element).getAttribute('id');
-    expect(target.svg.childNodes.length).toBe(2); // defs and path
+    expect(target.svg.childNodes.length).toBe(3); // defs, _animationPath, _skeletonPath
     expect(target.svg.childNodes[1].nodeName).toBe('path');
     expect((target.svg.childNodes[1] as Element).getAttribute('stroke')).toBe(
       'rgba(12,101,20,0.3)',

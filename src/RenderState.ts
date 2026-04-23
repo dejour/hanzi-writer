@@ -3,6 +3,7 @@ import { GenericMutation } from './Mutation';
 import {
   ColorObject,
   OnCompleteFunction,
+  OutlineRenderStyle,
   Point,
   RecursivePartial,
 } from './typings/types';
@@ -27,6 +28,7 @@ export type RenderStateObject = {
     outlineColor: ColorObject;
     radicalColor: ColorObject;
     highlightColor: ColorObject;
+    outlineRenderStyle: OutlineRenderStyle;
   };
   character: {
     main: CharacterRenderState;
@@ -70,6 +72,7 @@ export type RenderStateOptions = {
   outlineWidth: number;
   showCharacter: boolean;
   showOutline: boolean;
+  outlineRenderStyle: OutlineRenderStyle;
 };
 
 export default class RenderState {
@@ -94,6 +97,7 @@ export default class RenderState {
         outlineColor: colorStringToVals(options.outlineColor),
         radicalColor: colorStringToVals(options.radicalColor || options.strokeColor),
         highlightColor: colorStringToVals(options.highlightColor),
+        outlineRenderStyle: options.outlineRenderStyle,
       },
       character: {
         main: {
