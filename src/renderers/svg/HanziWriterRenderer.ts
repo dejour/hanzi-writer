@@ -1,5 +1,5 @@
 import CharacterRenderer from './CharacterRenderer';
-import UserStrokeRenderer, { UserStrokeProps } from './UserStrokeRenderer';
+import UserStrokeRenderer, { UserStrokeProps, EnhancedStrokeOptions } from './UserStrokeRenderer';
 import * as svg from './svgUtils';
 import Character from '../../models/Character';
 import Positioner from '../../Positioner';
@@ -89,6 +89,7 @@ export default class HanziWriterRenderer
       const userStrokeProps: UserStrokeProps = {
         strokeWidth: drawingWidth,
         strokeColor: drawingColor,
+        enhancedStrokeOptions: props.options.enhancedStroke,
         ...stroke,
       };
 
