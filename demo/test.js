@@ -1,18 +1,21 @@
 var writer;
 var isCharVisible;
 var isOutlineVisible;
+var useEnhancedStroke = false;
 
 function printStrokePoints(data) {
   var pointStrs = data.drawnPath.points.map((point) => `{x: ${point.x}, y: ${point.y}}`);
   console.log(`[${pointStrs.join(', ')}]`);
 }
 
-function updateCharacter() {
+function updateCharacter(enhanced = false) {
   document.querySelector('#target').innerHTML = '';
+  useEnhancedStroke = enhanced;
 
   var character = document.querySelector('.js-char').value;
   window.location.hash = character;
-  writer = HanziWriter.create('target', character, {
+  
+  var options = {
     width: 400,
     height: 400,
     renderer: 'svg',
@@ -20,7 +23,20 @@ function updateCharacter() {
     onCorrectStroke: printStrokePoints,
     onMistake: printStrokePoints,
     showCharacter: false,
-  });
+  };
+  
+  if (enhanced) {
+    options.enhancedStroke = {
+      useEnhancedStroke: true,
+      minWidthRatio: 0.4,
+      maxWidthRatio: 1.8,
+      speedSensitivity: 0.6,
+      directionSensitivity: 0.4,
+      taperLength: 0.2,
+    };
+  }
+  
+  writer = HanziWriter.create('target', character, options);
   isCharVisible = true;
   isOutlineVisible = true;
   window.writer = writer;
@@ -36,7 +52,7 @@ window.onload = function () {
 
   document.querySelector('.js-char-form').addEventListener('submit', function (evt) {
     evt.preventDefault();
-    updateCharacter();
+    updateCharacter(useEnhancedStroke);
   });
 
   document.querySelector('.js-toggle').addEventListener('click', function () {
@@ -51,8 +67,19 @@ window.onload = function () {
     writer.animateCharacter();
   });
   document.querySelector('.js-quiz').addEventListener('click', function () {
-    writer.quiz({
-      showOutline: true,
-    });
+    updateCharacter(false);
+    setTimeout(function() {
+      writer.quiz({
+        showOutline: true,
+      });
+    }, 100);
+  });
+  document.querySelector('.js-enhanced-quiz').addEventListener('click', function () {
+    updateCharacter(true);
+    setTimeout(function() {
+      writer.quiz({
+        showOutline: true,
+      });
+    }, 100);
   });
 };
