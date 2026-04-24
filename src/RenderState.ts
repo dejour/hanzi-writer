@@ -5,6 +5,7 @@ import {
   OnCompleteFunction,
   Point,
   RecursivePartial,
+  EnhancedStrokeOptions,
 } from './typings/types';
 import { copyAndMergeDeep, colorStringToVals, noop } from './utils';
 
@@ -27,6 +28,7 @@ export type RenderStateObject = {
     outlineColor: ColorObject;
     radicalColor: ColorObject;
     highlightColor: ColorObject;
+    enhancedStroke?: EnhancedStrokeOptions;
   };
   character: {
     main: CharacterRenderState;
@@ -70,6 +72,7 @@ export type RenderStateOptions = {
   outlineWidth: number;
   showCharacter: boolean;
   showOutline: boolean;
+  enhancedStroke?: EnhancedStrokeOptions;
 };
 
 export default class RenderState {
@@ -94,6 +97,7 @@ export default class RenderState {
         outlineColor: colorStringToVals(options.outlineColor),
         radicalColor: colorStringToVals(options.radicalColor || options.strokeColor),
         highlightColor: colorStringToVals(options.highlightColor),
+        enhancedStroke: options.enhancedStroke,
       },
       character: {
         main: {
