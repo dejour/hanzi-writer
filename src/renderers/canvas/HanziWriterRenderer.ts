@@ -84,6 +84,7 @@ export default class HanziWriterRenderer
           const userStrokeProps = {
             strokeWidth: drawingWidth,
             strokeColor: drawingColor,
+            enhancedStrokeOptions: props.options.enhancedStroke,
             ...userStroke,
           };
           renderUserStroke(ctx, userStrokeProps);

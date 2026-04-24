@@ -86,6 +86,21 @@ export type LoadingManagerOptions = {
   onLoadCharDataError?: null | ((error?: Error | string) => void);
 };
 
+export type EnhancedStrokeOptions = {
+  /** Default: false. Whether to use enhanced stroke effects with variable width, rounded ends, etc. */
+  useEnhancedStroke?: boolean;
+  /** Default: 0.3. Minimum width ratio relative to base width. */
+  minWidthRatio?: number;
+  /** Default: 1.5. Maximum width ratio relative to base width. */
+  maxWidthRatio?: number;
+  /** Default: 0.5. Sensitivity to speed changes for width variation. */
+  speedSensitivity?: number;
+  /** Default: 0.3. Sensitivity to direction changes for width variation. */
+  directionSensitivity?: number;
+  /** Default: 0.15. Length of taper at stroke ends (as ratio of total stroke length). */
+  taperLength?: number;
+};
+
 type BaseHanziWriterOptions = {
   showOutline: boolean;
   showCharacter: boolean;
@@ -113,6 +128,9 @@ type BaseHanziWriterOptions = {
   strokeWidth: number;
   /** Default: 2 */
   outlineWidth: number;
+
+  /** Enhanced stroke options for more realistic handwriting effects */
+  enhancedStroke?: EnhancedStrokeOptions;
 
   rendererOverride: {
     HanziWriterRenderer?: HanziWriterRendererConstructor;
