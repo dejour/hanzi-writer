@@ -46,10 +46,26 @@ export default class UserStrokeRenderer {
     const pointsChanged = props.points !== this._oldProps?.points;
     const renderModeChanged = useEnhanced !== oldUseEnhanced;
 
+    let shouldUseEnhanced = false;
+    let pathString: string | undefined;
+    
+    if (useEnhanced && props.enhancedStrokeOptions && props.points.length >= 2) {
+      pathString = getEnhancedStrokePathString(
+        props.points,
+        props.strokeWidth,
+        props.enhancedStrokeOptions,
+      );
+      shouldUseEnhanced = pathString.length > 0;
+    }
+    
+    if (!shouldUseEnhanced) {
+      pathString = getPathString(props.points);
+    }
+
     if (strokeColorChanged || strokeWidthChanged || enhancedOptionsChanged || renderModeChanged) {
       const { r, g, b, a } = props.strokeColor;
       
-      if (useEnhanced) {
+      if (shouldUseEnhanced) {
         svg.attrs(this._path, {
           fill: `rgba(${r},${g},${b},${a})`,
           stroke: 'none',
@@ -70,19 +86,7 @@ export default class UserStrokeRenderer {
     }
     
     if (pointsChanged || enhancedOptionsChanged || renderModeChanged) {
-      let pathString: string;
-      
-      if (useEnhanced && props.enhancedStrokeOptions) {
-        pathString = getEnhancedStrokePathString(
-          props.points,
-          props.strokeWidth,
-          props.enhancedStrokeOptions,
-        );
-      } else {
-        pathString = getPathString(props.points);
-      }
-      
-      svg.attr(this._path, 'd', pathString);
+      svg.attr(this._path, 'd', pathString || '');
     }
     
     this._oldProps = props;

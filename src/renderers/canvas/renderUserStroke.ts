@@ -21,11 +21,14 @@ export default function renderUserStroke(
   ctx.save();
   ctx.globalAlpha = opacity;
   
-  if (enhancedStrokeOptions?.useEnhancedStroke) {
+  let shouldUseEnhanced = false;
+  
+  if (enhancedStrokeOptions?.useEnhancedStroke && points.length >= 2) {
     const strokeData = calculateStrokePointData(points, strokeWidth, enhancedStrokeOptions);
     const { outlinePoints } = generateEnhancedStrokeOutline(strokeData);
     
     if (outlinePoints.length >= 3) {
+      shouldUseEnhanced = true;
       ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
       ctx.beginPath();
       ctx.moveTo(outlinePoints[0].x, outlinePoints[0].y);
@@ -35,7 +38,9 @@ export default function renderUserStroke(
       ctx.closePath();
       ctx.fill();
     }
-  } else {
+  }
+  
+  if (!shouldUseEnhanced) {
     ctx.lineWidth = strokeWidth;
     ctx.strokeStyle = `rgba(${r},${g},${b},${a})`;
     ctx.lineCap = 'round';

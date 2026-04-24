@@ -121,16 +121,20 @@ export const calculateStrokePointData = (
       const prevPoint = smoothedPoints[i - 1];
       const nextPoint = smoothedPoints[i + 1];
       
-      const toPrev = subtract(prevPoint, currentPoint);
-      const toNext = subtract(nextPoint, currentPoint);
+      const prevDirection = subtract(currentPoint, prevPoint);
+      const nextDirection = subtract(nextPoint, currentPoint);
       
-      const prevAngle = Math.atan2(toPrev.y, toPrev.x);
-      const nextAngle = Math.atan2(toNext.y, toNext.x);
+      const prevAngle = Math.atan2(prevDirection.y, prevDirection.x);
+      const nextAngle = Math.atan2(nextDirection.y, nextDirection.x);
       
-      angle = Math.atan2(
-        (Math.sin(prevAngle) + Math.sin(nextAngle)) / 2,
-        (Math.cos(prevAngle) + Math.cos(nextAngle)) / 2,
-      );
+      const avgSin = (Math.sin(prevAngle) + Math.sin(nextAngle)) / 2;
+      const avgCos = (Math.cos(prevAngle) + Math.cos(nextAngle)) / 2;
+      
+      if (Math.abs(avgSin) < 0.001 && Math.abs(avgCos) < 0.001) {
+        angle = prevAngle;
+      } else {
+        angle = Math.atan2(avgSin, avgCos);
+      }
       
       const distToPrev = distance(currentPoint, prevPoint);
       const distToNext = distance(currentPoint, nextPoint);
