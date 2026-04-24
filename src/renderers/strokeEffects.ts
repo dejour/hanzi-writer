@@ -12,11 +12,11 @@ export type EnhancedStrokeData = {
   centerPoints: Point[];
 };
 
-const DEFAULT_MIN_WIDTH_RATIO = 0.3;
-const DEFAULT_MAX_WIDTH_RATIO = 1.5;
-const DEFAULT_SPEED_SENSITIVITY = 0.5;
-const DEFAULT_DIRECTION_SENSITIVITY = 0.3;
-const DEFAULT_TAPER_LENGTH = 0.15;
+const DEFAULT_MIN_WIDTH_RATIO = 0.6;
+const DEFAULT_MAX_WIDTH_RATIO = 2.5;
+const DEFAULT_SPEED_SENSITIVITY = 0.3;
+const DEFAULT_DIRECTION_SENSITIVITY = 0.4;
+const DEFAULT_TAPER_LENGTH = 0.1;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
@@ -149,15 +149,15 @@ export const calculateStrokePointData = (
     let width = baseWidth * speedFactor * directionFactor;
     width = clamp(width, minWidth, maxWidth);
     
-    if (i < 3) {
-      const taperRatio = i / 3;
-      width = lerp(minWidth * 0.5, width, taperRatio);
+    if (i < 2) {
+      const taperRatio = i / 2;
+      width = lerp(minWidth * 0.8, width, taperRatio);
     }
     
     if (accumulatedLength > taperStartLength) {
       const taperProgress = (accumulatedLength - taperStartLength) / (totalLength - taperStartLength + 0.001);
       const taperRatio = 1 - taperProgress;
-      width = lerp(minWidth * 0.3, width, taperRatio);
+      width = lerp(minWidth * 0.7, width, taperRatio);
     }
     
     strokeData.push({
@@ -189,8 +189,9 @@ const calculateSpeedFactor = (
   minWidth: number,
   maxWidth: number,
 ): number => {
-  const normalizedDist = distance / (baseWidth * 2);
-  const factor = 1 + sensitivity * (1 - normalizedDist);
+  const normalizedDist = distance / (baseWidth * 3);
+  const clampedDist = Math.min(normalizedDist, 1);
+  const factor = 1 + sensitivity * (1 - clampedDist);
   return clamp(factor, minWidth / baseWidth, maxWidth / baseWidth);
 };
 

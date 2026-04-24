@@ -28,12 +28,13 @@ function updateCharacter(enhanced = false) {
   if (enhanced) {
     options.enhancedStroke = {
       useEnhancedStroke: true,
-      minWidthRatio: 0.4,
-      maxWidthRatio: 1.8,
-      speedSensitivity: 0.6,
-      directionSensitivity: 0.4,
-      taperLength: 0.2,
+      minWidthRatio: 0.7,
+      maxWidthRatio: 3.0,
+      speedSensitivity: 0.4,
+      directionSensitivity: 0.5,
+      taperLength: 0.1,
     };
+    options.drawingWidth = 6;
   }
   
   writer = HanziWriter.create('target', character, options);
